@@ -1483,10 +1483,10 @@ SAME_PERSON = <span class="s">0.85</span>
     <div class="screen-role" id="screen">
       <div class="sr-in">
         <span class="num-eyebrow"><b>Hiring?</b> · Screen this role</span>
-        <h3>Paste a job description. See where I fit.</h3>
+        <h3>Paste a job description or title. See where I fit.</h3>
         <p>The page checks the role against the skills and evidence on this site, and is honest about anything it doesn't cover. It runs in your browser, so nothing you paste is sent or stored.</p>
         <label for="jd" class="num-eyebrow">Job description</label>
-        <textarea id="jd" maxlength="6000" placeholder="Paste the job description here…"></textarea>
+        <textarea id="jd" maxlength="6000" placeholder="Paste the job description here, or type a job title such as Fraud Desk Manager…"></textarea>
         <div class="sr-foot">
           <div class="btns"><button class="btn solid sm" type="button" id="jd-run">Screen role</button><button class="btn sm" type="button" id="jd-sample">Try a sample</button></div>
           <small><span id="jd-count">0</span> / 6000 · press <kbd>/</kbd> to start</small>
@@ -1762,19 +1762,41 @@ SAME_PERSON = <span class="s">0.85</span>
     var GAPS=[['Chargebacks & disputes',/chargeback|dispute/i],['Card fraud & card schemes',/card (fraud|scheme|issuing|acquiring)|\bvisa\b|mastercard/i],['Crypto & blockchain',/crypto|blockchain|virtual asset/i],['Python',/python/i],['Machine learning models',/machine learning|\bml\b|data science/i],['Vendor platforms (e.g. Actimize, SAS)',/actimize|\bsas\b|featurespace|feedzai|sardine|unit21/i],['BI tools (Tableau, Power BI)',/tableau|power ?bi|looker/i],['CAMS certification',/\bcams\b/i],['Data protection (GDPR / NDPR)',/gdpr|ndpr|data protection/i],['Insurance fraud',/insurance/i],['E-commerce fraud',/e-?commerce|merchant/i],['Gaming & iGaming',/gaming|betting|gambling/i],["Master's degree",/master'?s|\bmba\b|msc/i]];
     var out=document.getElementById('sr-result'), cnt=document.getElementById('jd-count');
     var esc=function(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
-    function run(){
-      var t=jd.value;
-      if(t.trim().length<80){out.innerHTML='<p class="sr-empty">Paste a fuller job description (at least a few sentences) so there\'s enough to match.</p>';return}
-      var hit=SK.filter(function(s){return s[1].test(t)}), gap=GAPS.filter(function(g){return g[1].test(t)});
-      var total=hit.length+gap.length;
-      if(!total){out.innerHTML='<p class="sr-empty">I couldn\'t find fraud, risk or compliance requirements in this text. Is it the right job description?</p>';return}
-      var pct=Math.round(100*hit.length/total), fc=pct>=75?'var(--ok)':pct>=50?'var(--c3)':'var(--c1)';
+    var BY=function(n){for(var i=0;i<SK.length;i++)if(SK[i][0]===n)return SK[i]};
+    var CORE_LEAD=['Fraud strategy & prevention','Transaction monitoring','Rule design & tuning','Investigations & case management','Team leadership','Reporting to leadership','Policy, SOPs & governance','Training & mentoring','Regulators & law enforcement','STR / SAR / CTR reporting','SQL & fraud analytics'];
+    var ROLES=[
+      [/head of (fraud|financial crime|risk)|fraud (director|lead)|director.*fraud|chief risk/i,'head of fraud',CORE_LEAD.concat(['Product & engineering partnership','CFE certification']),['Budget & vendor ownership']],
+      [/fraud.*(manager|supervisor|team lead)|(desk|operations|prevention|risk) manager/i,'fraud manager',CORE_LEAD.concat(['CFE certification']),[]],
+      [/(aml|compliance|financial crime|mlro|money laundering)/i,'AML and financial crime',['AML / CFT & financial crime','STR / SAR / CTR reporting','Watchlists, PEP & sanctions','Investigations & case management','Regulators & law enforcement','Policy, SOPs & governance','Training & mentoring'],['CAMS certification']],
+      [/(kyc|identity|onboarding|verification)/i,'KYC and identity',['KYC, identity & biometrics','Watchlists, PEP & sanctions','Account takeover','Fraud strategy & prevention','Product & engineering partnership','Investigations & case management'],[]],
+      [/transaction monitoring|\btm\b/i,'transaction monitoring',['Transaction monitoring','Rule design & tuning','Investigations & case management','AML / CFT & financial crime','STR / SAR / CTR reporting','Mule accounts','SQL & fraud analytics'],[]],
+      [/(trust (and|&) safety|risk (analyst|manager))/i,'risk and trust & safety',['Fraud strategy & prevention','Rule design & tuning','SQL & fraud analytics','Reporting to leadership','Policy, SOPs & governance','Product & engineering partnership'],[]],
+      [/fraud/i,'fraud analyst',['Transaction monitoring','Rule design & tuning','Investigations & case management','SQL & fraud analytics','KYC, identity & biometrics','Mule accounts','Account takeover','STR / SAR / CTR reporting','Interbank escalation & recovery'],[]]
+    ];
+    function render(hit,gap,lead){
+      var total=hit.length+gap.length, pct=Math.round(100*hit.length/total), fc=pct>=75?'var(--ok)':pct>=50?'var(--c3)':'var(--c1)';
       var head=pct>=75?'Strong fit':pct>=50?'Good fit, with a few gaps':'Partial fit';
-      var h='<div class="fit"><div class="ring" style="--p:'+pct+';--fc:'+fc+'"><b>'+pct+'%</b></div><div><p><b>'+head+'.</b> '+hit.length+' of the '+total+' requirements I recognised are backed by evidence on this page.</p></div></div>';
+      var h='<div class="fit"><div class="ring" style="--p:'+pct+';--fc:'+fc+'"><b>'+pct+'%</b></div><div><p><b>'+head+'.</b> '+lead+'</p></div></div>';
       if(hit.length){h+='<span class="num-eyebrow">What I\'ve done that this role asks for</span><div class="match-list">'+hit.map(function(s){return '<a href="'+s[2]+'"><i>✓</i><span>'+esc(s[0])+'</span><span>See evidence →</span></a>'}).join('')+'</div>'}
       if(gap.length){h+='<span class="num-eyebrow">Not shown on this site: worth asking me about</span><div class="gaps">'+gap.map(function(g){return '<span>'+esc(g[0])+'</span>'}).join('')+'</div>'}
       h+='<a class="btn solid sm" style="align-self:flex-start" href="mailto:olasubomiafonja@gmail.com?subject='+encodeURIComponent('Role that fits your experience')+'">Email me about this role</a>';
+      h+='<p class="sr-empty" style="font-size:13px">Email: olasubomiafonja@gmail.com</p>';
       out.innerHTML=h; out.style.display='flex'; out.style.flexDirection='column'; out.style.gap='12px';
+    }
+    function byTitle(t){
+      for(var i=0;i<ROLES.length;i++){if(ROLES[i][0].test(t)){var r=ROLES[i];
+        render(r[2].map(BY).filter(Boolean), r[3].map(function(g){return [g]}),
+          'Read as a job title (“'+esc(t.slice(0,60))+'”), so this uses what '+r[1]+' roles typically ask for. Paste the full job description for a precise match.');
+        return true}}
+      return false;
+    }
+    function run(){
+      var t=jd.value.replace(/^\s*\/+/,'').trim();
+      if(!t){out.innerHTML='<p class="sr-empty">Paste a job description, or type a job title such as “Fraud Desk Manager”.</p>';return}
+      var hit=SK.filter(function(s){return s[1].test(t)}), gap=GAPS.filter(function(g){return g[1].test(t)});
+      if(t.length<200 || hit.length+gap.length<3){ if(byTitle(t)) return; }
+      if(!(hit.length+gap.length)){out.innerHTML='<p class="sr-empty">I couldn\'t find fraud, risk or compliance requirements in this text. Paste the full job description, or type a job title such as “Fraud Desk Manager”.</p>';return}
+      render(hit,gap,hit.length+' of the '+(hit.length+gap.length)+' requirements I recognised are backed by evidence on this page.');
     }
     var SAMPLE='Fraud Risk Manager (digital lending)\n\nWe are looking for a Fraud Risk Manager to lead our fraud prevention strategy across lending and payments. You will manage a team of fraud analysts, own transaction monitoring rules and reduce false positives, lead complex investigations including account takeover and mule accounts, and file STRs with the NFIU. You will work closely with product and engineering to design KYC and identity controls, report fraud KPIs to senior management, maintain fraud policies and procedures, and liaise with the CBN, NIBSS and law enforcement. Experience with SQL and dashboards is required. Experience with chargebacks and Tableau is a plus. CFE or CAMS preferred.';
     jd.addEventListener('input',function(){cnt.textContent=jd.value.length});
