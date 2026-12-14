@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Olasubomi Afonja</title>
+<meta name="claude:search" content="A colourful personal portfolio for a lead fraud analyst. Visitors watch an animated transaction network catch a mule ring, read case files with big impact numbers, flip through a deck of fraud-control case studies, browse open-source projects, and paste a job description to see a fit report. Also known as a CV website or resume site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Olasubomi Afonja, CFE. Lead Fraud Analyst with 7+ years in Nigerian fintech and digital lending.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -404,6 +405,183 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowra
 @media (max-width:900px){.aml-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.aml-grid{grid-template-columns:1fr}}
 .sample-tag{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;background:var(--c3);color:#1d1e33;padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+
+/* ===== v6 rework ===== */
+.num-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.num-eyebrow b{color:var(--fg);font-weight:600}
+
+/* redaction reveal (only when JS + motion allowed) */
+.js-rd .rd{position:relative;white-space:nowrap}
+.js-rd .rd::after{content:"";position:absolute;left:-3px;right:-3px;top:8%;bottom:4%;background:var(--fg);border-radius:2px;transform-origin:right center;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.js-rd .rd.shown::after{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.js-rd .rd::after{display:none}}
+
+/* hero network story */
+.story .inner{padding-block:0 8px}
+.story-box{position:relative;border-radius:26px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.story-box canvas{display:block;width:100%;height:320px}
+.story-cap{position:absolute;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;pointer-events:none}
+.story-cap .live{display:inline-flex;align-items:center;gap:7px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.story-cap .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.story-msg{font:600 13px var(--mono);background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:10px;min-height:2.2em;max-width:100%}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface)}
+.stages div{padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);transition:background .4s}
+.stages div:last-child{border-right:0}
+.stages b{font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stages span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.stages div.on{background:var(--st)}
+.stages div.on b{color:var(--sc)}
+.stages div.on span{color:var(--fg)}
+@media (max-width:760px){.story-box canvas{height:250px}.stages{grid-template-columns:1fr 1fr}.stages div:nth-child(2){border-right:0}.stages div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* name strip */
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:48px}
+.strip span{font-family:var(--display);font-weight:800;font-size:clamp(17px,2vw,22px);letter-spacing:-.01em;color:var(--muted)}
+.strip span:first-child{color:var(--fg)}
+.strip em{font-style:normal;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* case files */
+.files{display:flex;flex-direction:column;gap:64px}
+.file{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+.file:nth-child(even) .file-vis{order:-1}
+.file-lab{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px}
+.file-lab b{color:var(--h);font-weight:600}
+.file h3{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.08;margin:14px 0 14px;letter-spacing:-.025em}
+.file p{color:var(--muted);font-size:16.5px;max-width:58ch}
+.big3{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:22px}
+.big3 div{display:flex;flex-direction:column}
+.big3 b{font-family:var(--display);font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1;color:var(--h);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big3 span{font-size:13.5px;color:var(--muted);margin-top:4px;max-width:20ch;line-height:1.35}
+.file-vis{border-radius:22px;background:var(--hs);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.file-vis .cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.file{grid-template-columns:1fr;gap:22px}.file:nth-child(even) .file-vis{order:0}}
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:12.5px}
+.pipe .n{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pipe .n b{font-weight:600}
+.pipe .ar{text-align:center;color:var(--muted);line-height:1}
+.pipe .split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pipe .split .n{flex-direction:column;align-items:flex-start;gap:2px}
+.pipe .split .n b{font-size:18px;font-family:var(--display)}
+/* ticket */
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:14px;font-family:var(--mono);font-size:12.5px;overflow:hidden}
+.ticket div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px dashed var(--line)}
+.ticket div:last-child{border-bottom:0}
+.ticket span{color:var(--muted)}
+.ticket .hold{background:var(--c1s);color:var(--c1);font-weight:600}
+.faces{display:flex;align-items:center;gap:12px}
+.faces svg{width:74px;height:auto;border-radius:12px;flex:none}
+.faces .eq{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px var(--mono);color:var(--c1)}
+.faces .eq i{display:block;height:2px;width:100%;background:repeating-linear-gradient(90deg,var(--c1) 0 6px,transparent 6px 10px)}
+/* ledger */
+.ledger{display:flex;flex-direction:column;gap:8px}
+.ledger div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.ledger .tg{font:600 10.5px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:6px;color:#fff}
+.ledger time{font:500 11.5px var(--mono);color:var(--muted)}
+/* team dots */
+.dots-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+.dots-grid i{aspect-ratio:1;border-radius:50%;background:var(--h);display:block}
+.dots-grid i.o{background:transparent;border:1.5px solid color-mix(in srgb,var(--h) 55%,transparent)}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* projects */
+.projects{background:var(--paper)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.proj.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;border-top:8px solid var(--c1)}
+.proj .yr{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--h)}
+.proj h3{font-size:24px;font-weight:800}
+.proj.feature h3{font-size:clamp(28px,3.4vw,38px)}
+.proj p{color:var(--muted);font-size:15px}
+.proj .tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj .tags span{font:500 11.5px var(--mono);padding:3px 8px;border-radius:6px;background:var(--sunk)}
+.proj .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media (max-width:980px){.proj-grid{grid-template-columns:1fr 1fr}.proj.feature{grid-template-columns:1fr}}
+@media (max-width:640px){.proj-grid{grid-template-columns:1fr}}
+.term{background:var(--code-bg);color:var(--code-fg);border-radius:16px;overflow:hidden;font:12.5px/1.65 var(--mono);min-width:0}
+.term .tbar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:rgba(255,255,255,.06)}
+.term .tbar i{width:9px;height:9px;border-radius:50%;display:block}
+.term .tbar span{margin-left:6px;color:var(--code-c);font-size:11.5px}
+.term .body{padding:12px 14px;height:218px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.term .line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .line.new{animation:tin .35s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.term .line.new{animation:none}}
+.sev{display:inline-block;width:4.6em;font-weight:600}
+.sev.h{color:#ff8a80}.sev.m{color:#ffcf70}.sev.l{color:#7ee0c8}
+.term .dim{color:var(--code-c)}
+.term.static .body{height:auto}
+.mini-map{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.mini-map div{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:8px;align-items:center;background:var(--sunk);border-radius:10px;padding:8px 10px}
+.mini-map em{font-style:normal;color:var(--muted);text-align:center}
+.q5{display:flex;flex-wrap:wrap;gap:6px}
+.q5 span{font:600 12px var(--body);padding:6px 10px;border-radius:999px;background:var(--c5s);color:var(--c5)}
+
+/* community */
+.comm{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.comm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.comm-list li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.comm-list li:last-child{border-bottom:1px solid var(--line)}
+.comm-list .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;font-size:15px}
+.comm-list .ic svg{width:26px;height:26px}
+.comm-list .meta{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.comm-list h3{font-size:20px;font-weight:800;margin:4px 0 6px}
+.comm-list p{color:var(--muted);font-size:15px}
+.comm-list a{font-weight:600;font-size:14px}
+.quote{border-radius:24px;background:var(--fg);color:var(--bg);padding:30px;display:flex;flex-direction:column;gap:16px;position:sticky;top:90px}
+.quote .qm{font-family:var(--display);font-size:72px;line-height:.6;color:var(--c3)}
+.quote blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.quote blockquote p+p{margin-top:12px;color:var(--c3)}
+.quote cite{font-style:normal;font-size:14px;opacity:.75}
+@media (max-width:900px){.comm{grid-template-columns:1fr}.quote{position:static}}
+
+/* toolkit */
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.stage{border-radius:22px;padding:20px;background:var(--hs);display:flex;flex-direction:column;gap:12px;position:relative}
+.stage .st{display:flex;align-items:center;justify-content:space-between}
+.stage .st b{font-family:var(--display);font-size:22px;font-weight:800;color:var(--h)}
+.stage .st span{font:600 12px var(--mono);color:var(--h)}
+.stage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stage li{background:var(--surface);border-radius:10px;padding:7px 10px;font-size:13.5px;line-height:1.35}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted);z-index:1}
+@media (max-width:980px){.flow4{grid-template-columns:1fr 1fr}.stage:nth-child(2)::after{display:none}}
+@media (max-width:560px){.flow4{grid-template-columns:1fr}.stage::after{display:none}}
+.regs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.regs-row .chip{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+
+/* screen this role */
+.screen-role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:22px}
+.sr-in,.sr-out{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sr-in h3,.sr-out h3{font-size:24px;font-weight:800}
+.sr-in p{color:var(--muted);font-size:15px}
+.sr-in textarea{width:100%;min-height:190px;resize:vertical;font:14.5px/1.55 var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.sr-in textarea:focus{outline:none;border-color:var(--c2)}
+.sr-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sr-foot small{font:500 11.5px var(--mono);color:var(--muted)}
+kbd{font:600 11.5px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--paper)}
+.fit{display:flex;align-items:center;gap:16px}
+.fit .ring{width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--fc,var(--c2)) calc(var(--p,0)*1%),var(--sunk) 0);position:relative}
+.fit .ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.fit .ring b{position:relative;font-family:var(--display);font-size:24px;font-weight:800}
+.fit p{font-size:15px}
+.match-list{display:flex;flex-direction:column;gap:6px;max-height:290px;overflow:auto}
+.match-list a{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;text-decoration:none;color:var(--fg);background:var(--paper);border-radius:10px;padding:8px 10px;font-size:14px}
+.match-list a:hover{background:var(--c2s)}
+.match-list a i{font-style:normal;color:var(--ok);font-weight:700}
+.match-list a span:last-child{font:500 11px var(--mono);color:var(--muted);white-space:nowrap}
+.gaps{display:flex;flex-wrap:wrap;gap:6px}
+.gaps span{font-size:13px;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--muted)}
+.sr-empty{color:var(--muted);font-size:15px}
+@media (max-width:860px){.screen-role{grid-template-columns:1fr}}
+section.band.story{padding-block:0 40px}
+section.band.work{overflow-x:clip}
+.term .line{white-space:pre}
+.sr-foot .btns,.proj .links{display:flex;gap:8px;flex-wrap:wrap}
+nav .brand{white-space:nowrap}
+nav .nav-actions .btn{white-space:nowrap}
+@media (max-width:420px){nav .brand .dots{display:none}nav .nav-actions .btn{padding:8px 12px;font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -433,15 +611,15 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowra
   <div class="inner">
     <a class="brand" href="#top"><span class="dots" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c3)"></i><i style="background:var(--c2)"></i></span>Olasubomi Afonja</a>
     <ul>
+      <li><a href="#impact">Impact</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#community">Community</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
       <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
-      <a class="btn solid sm" href="#contact">Get in touch</a>
+      <a class="btn solid sm" href="#screen">Screen a role</a>
     </div>
   </div>
 </nav>
@@ -457,7 +635,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowra
       <h1>I stop fraud <span class="mark">before</span> the money moves.</h1>
       <p class="lede">I've spent seven years fighting fraud in Nigerian fintech and digital lending. I find the gaps fraudsters use, design controls that close them, ship those controls with product and engineering, and lead the teams who run them.</p>
       <div class="ctas">
-        <a class="btn solid" href="#work">See case studies</a>
+        <a class="btn solid" href="#impact">See my impact</a>
         <a class="btn" href="https://linkedin.com/in/olasubomi-afonja" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="Olasubomi-Afonja-CV.pdf" download>Download CV ↓</a>
       </div>
@@ -478,37 +656,115 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowra
   </div>
 </header>
 
-<div class="proof band">
-  <div class="inner">
-    <div class="tile" style="background:var(--c2s)"><b style="color:var(--c2)">8,500+</b><span>customers matched to the NIBSS watchlist and actioned</span></div>
-    <div class="tile" style="background:var(--c1s)"><b style="color:var(--c1)">448K+</b><span>NIBSS watchlist records screened automatically</span></div>
-    <div class="tile" style="background:var(--c3s)"><b style="color:var(--c3)">61K+</b><span>account actions automated, each file in about 4 minutes</span></div>
-    <div class="tile" style="background:var(--c5s)"><b style="color:var(--c5)">100+</b><span>STRs/SARs filed, plus 5+ CTRs every week</span></div>
-  </div>
-</div>
 
-<section class="band" id="about">
-  <div class="inner about">
-    <div>
-      <span class="eyebrow">About</span>
-      <p class="big" style="margin-top:14px">I turn what I learn from fraud cases into rules, workflows and tools that stop the next case from happening.</p>
-      <div class="prose">
-        <p>I started in 2019 as a fraud investigator, checking identity documents and tracing syndicates. I went on to lead a team of over 60 investigators, 120 at its peak, and today I'm Lead Fraud Analyst at Branch, one of Nigeria's leading digital lenders.</p>
-        <p>My work sits where fraud operations, compliance and product meet. I run investigations end to end, write the policies that keep us aligned with CBN and NIBSS, and present the company's fraud position to senior leadership every month.</p>
+<section class="band story" aria-label="How I stop fraud: an animated example">
+  <div class="inner">
+    <div class="story-box">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="story-cap"><span class="live"><i></i>Simulation · sample accounts</span><span class="story-msg" id="story-msg" aria-live="polite">Normal flow: customers paying customers</span></div>
+      <div class="stages" id="stages">
+        <div style="--st:var(--c2s);--sc:var(--c2)"><b>01 · Normal</b><span>Money moves between customers as usual.</span></div>
+        <div style="--st:var(--c3s);--sc:var(--c3)"><b>02 · Anomaly</b><span>Many senders pay one new account, which pays out in minutes.</span></div>
+        <div style="--st:var(--c1s);--sc:var(--c1)"><b>03 · Flagged</b><span>A rule fires and the ring is linked by device and beneficiary.</span></div>
+        <div style="--st:var(--c5s);--sc:var(--c5)"><b>04 · Stopped</b><span>PND placed and banks alerted before the money leaves.</span></div>
       </div>
     </div>
-    <aside class="panel">
-      <span class="mono">Regulators &amp; agencies I work with</span>
-      <div class="chips"><span class="chip">CBN</span><span class="chip">NIBSS</span><span class="chip">EFCC</span><span class="chip">NPF</span><span class="chip">ICPC</span><span class="chip">NDLEA</span></div>
-      <span class="mono" style="margin-top:4px">Focus areas</span>
-      <div class="chips"><span class="chip">Lending fraud</span><span class="chip">KYC &amp; biometrics</span><span class="chip">AML / CFT</span><span class="chip">CTR, STR / SAR filing</span><span class="chip">Transaction monitoring</span><span class="chip">Watchlists</span><span class="chip">NIBSS HAWK</span></div>
-    </aside>
+  </div>
+</section>
+
+<section class="band" id="impact">
+  <div class="inner">
+    <div class="sec-head"><span class="num-eyebrow"><b>01</b> · Impact</span><h2>Case files from seven years on the fraud desk</h2><p>I started in 2019 as a fraud investigator, went on to lead teams of 60+ investigators, and today I'm Lead Fraud Analyst at Branch, one of Nigeria's leading digital lenders. These are the results I'd put in front of a hiring panel.</p></div>
+    <div class="strip" aria-label="Where I've worked"><em>Worked at</em><span>Branch International</span><span>Carbon</span><span>Newedge Finance</span><span>Transnet Financial</span></div>
+
+    <div class="files">
+      <article class="file" style="--h:var(--c2);--hs:var(--c2s)">
+        <div>
+          <div class="file-lab"><b>Case 01</b><span>Branch International</span><span>Watchlist automation</span></div>
+          <h3>Turned a days-long manual watchlist process into a <span class="rd">4-minute</span> automated control.</h3>
+          <p>The NIBSS industry watchlist arrives as large files of BVNs. I designed a tool that matches each file to our customers and places a PND, closes or reactivates every match automatically, with a full audit trail.</p>
+          <div class="big3"><div><b>8,500+</b><span>customers matched and actioned</span></div><div><b>448K+</b><span>watchlist records screened</span></div><div><b>~4 min</b><span>per file, instead of days</span></div></div>
+        </div>
+        <div class="file-vis">
+          <div class="cap"><span>Pipeline · one upload</span><span>Sample run</span></div>
+          <div class="pipe">
+            <div class="n"><span>NIBSS watchlist file</span><b>7,350 BVNs</b></div>
+            <div class="ar">↓</div>
+            <div class="n"><span>Match against customers</span><b>1,004 found</b></div>
+            <div class="ar">↓</div>
+            <div class="split">
+              <div class="n" style="border-color:var(--c1)"><b style="color:var(--c1)">698</b><span>PND placed</span></div>
+              <div class="n"><b>112</b><span>Closed (deceased)</span></div>
+              <div class="n" style="border-color:var(--c5)"><b style="color:var(--c5)">194</b><span>Reactivated</span></div>
+            </div>
+            <div class="ar">↓</div>
+            <div class="n"><span>Audit log &amp; account notes</span><b style="color:var(--ok)">✓ 4m 02s</b></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="file" style="--h:var(--c1);--hs:var(--c1s)">
+        <div>
+          <div class="file-lab"><b>Case 02</b><span>Branch International</span><span>Biometrics</span></div>
+          <h3>Put a <span class="rd">face search</span> in front of every loan, so one person can't borrow as five.</h3>
+          <p>Repeat defaulters kept coming back under new names, phones and IDs. I proposed searching every new selfie against existing customers before a loan is offered, and designed the review process behind it. I also closed a face-swap loophole used for account takeover.</p>
+          <div class="big3"><div><b>1,000+</b><span>duplicate identities blocked in a quarter</span></div><div><b>~97.5%</b><span>upheld on analyst review</span></div><div><b>100%</b><span>of new selfies screened</span></div></div>
+        </div>
+        <div class="file-vis">
+          <div class="cap"><span>Review ticket</span><span>Illustrated · sample data</span></div>
+          <div class="faces">
+            <svg viewBox="0 0 120 150" role="img" aria-label="Illustrated selfie of a new applicant"><rect width="120" height="150" fill="#6b5543"/><use href="#body" style="color:#f1f1f1"/><use href="#f-w1"/><use href="#h-puff"/></svg>
+            <div class="eq"><span>0.96 match</span><i></i><span>different ID</span></div>
+            <svg viewBox="0 0 120 150" role="img" aria-label="Illustrated selfie of an existing customer, same face"><rect width="120" height="150" fill="#1f6f78"/><use href="#h-braids-back"/><use href="#body" style="color:#d08a2a"/><use href="#f-w1"/><use href="#h-braids"/></svg>
+          </div>
+          <div class="ticket">
+            <div><span>New applicant</span><b>xxxx-4821</b></div>
+            <div><span>Existing customer</span><b>xxxx-1937 · 2 loans</b></div>
+            <div><span>Similarity</span><b>0.96</b></div>
+            <div class="hold"><span style="color:inherit">Decision</span><b>Hold · no loan offered</b></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="file" style="--h:var(--c5);--hs:var(--c5s)">
+        <div>
+          <div class="file-lab"><b>Case 03</b><span>Branch International</span><span>Financial crime</span></div>
+          <h3>Own the financial crime reporting line, from <span class="rd">first alert</span> to regulator.</h3>
+          <p>I run AML investigations and file the reports that follow, escalate fraud to other banks in real time so funds can be stopped, and act as the fraud desk's contact for regulators and law enforcement.</p>
+          <div class="big3"><div><b>100+</b><span>STRs / SARs filed</span></div><div><b>5+ / week</b><span>CTRs filed since joining</span></div><div><b>6</b><span>regulators and agencies engaged</span></div></div>
+        </div>
+        <div class="file-vis">
+          <div class="cap"><span>Desk activity · one morning</span><span>Sample entries</span></div>
+          <div class="ledger">
+            <div><span class="tg" style="background:var(--c1)">ALERT</span><span>Rapid in-and-out · 14 senders</span><time>10:21</time></div>
+            <div><span class="tg" style="background:var(--c3)">PND</span><span>Account restricted · funds held</span><time>10:23</time></div>
+            <div><span class="tg" style="background:var(--c2)">RECALL</span><span>Interbank escalation · 2 banks</span><time>10:45</time></div>
+            <div><span class="tg" style="background:var(--c5)">STR</span><span>Suspicious transaction report filed</span><time>14:10</time></div>
+            <div><span class="tg" style="background:var(--muted)">CTR</span><span>Weekly currency transaction reports</span><time>Fri</time></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="file" style="--h:var(--c3);--hs:var(--c3s)">
+        <div>
+          <div class="file-lab"><b>Case 04</b><span>Newedge Finance</span><span>Leadership</span></div>
+          <h3>Built and led an investigation team of <span class="rd">60+ people</span>, 120 at its peak.</h3>
+          <p>As Team Lead for Fraud Risk &amp; Investigation, I assigned and tracked case investigations, set evidence standards and ran weekly training on new fraud trends, and kept the team focused through growth and a reduction in headcount.</p>
+          <div class="big3"><div><b>60+</b><span>investigators led</span></div><div><b>120</b><span>at peak</span></div><div><b>Weekly</b><span>fraud-trend training</span></div></div>
+        </div>
+        <div class="file-vis">
+          <div class="cap"><span>Team size</span><span>Each dot is one investigator</span></div>
+          <div class="dots-grid" id="team-dots" aria-hidden="true"></div>
+          <div class="legend2"><span><i style="background:var(--c3)"></i>Core team · 60+</span><span><i style="border:1.5px solid var(--c3)"></i>Peak · 120</span></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
 <section class="band work" id="work">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Five controls I conceived and shipped</h2><p>For each one: the objective, who it served, my reasoning, how it was built, what was delivered and what it achieved. All five are live in production. I conceived each one and owned the requirements, rules and testing; engineering built the production systems. Visuals use mock data, and code panels show the logic I specified, written here to explain it.</p></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>02</b> · Selected work</span><h2>Five controls I conceived and shipped</h2><p>For each one: the objective, who it served, my reasoning, how it was built, what was delivered and what it achieved. All five are live in production. I conceived each one and owned the requirements, rules and testing; engineering built the production systems. Visuals use mock data, and code panels show the logic I specified, written here to explain it.</p></div>
 
     <div class="deck-wrap">
       <div>
@@ -980,9 +1236,68 @@ SAME_PERSON = <span class="s">0.85</span>
   </div>
 </section>
 
+
+<section class="band projects" id="projects">
+  <div class="inner">
+    <div class="sec-head"><span class="num-eyebrow"><b>03</b> · Projects</span><h2>Things I've built in the open</h2><p>Free resources for anyone working in fraud, built on my own time with synthetic data. Nothing here comes from an employer's systems.</p></div>
+    <div class="proj-grid">
+      <article class="proj feature" style="--h:var(--c1)">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="yr">2026 · Browser tools</span>
+          <h3>Fraud tools</h3>
+          <p>Four tools that show how I make fraud decisions: a rule tester that weighs fraud caught against genuine customers blocked, a mule account scorer, an STR narrative builder and a fraud loss calculator.</p>
+          <div class="tags"><span>Rule design</span><span>Mule detection</span><span>STR reporting</span><span>Business case</span></div>
+          <div class="links"><a class="btn solid sm" href="https://olasubomiafonja.github.io/fraud-tools/" target="_blank" rel="noopener">Open the tools ↗</a><a class="btn sm" href="https://github.com/olasubomiafonja/fraud-tools" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div class="term" aria-label="Sample alert feed">
+          <div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>alert-feed · sample data</span></div>
+          <div class="body" id="feed"></div>
+        </div>
+      </article>
+
+      <article class="proj" style="--h:var(--c2)">
+        <span class="yr">Field guide</span>
+        <h3>Fraud typology playbook</h3>
+        <p>Seven fraud patterns in Nigerian fintech, each with red flags, investigation steps and the controls that stop them.</p>
+        <div class="mini-map" aria-label="Examples: signal to control">
+          <div><span>Same face, new ID</span><em>→</em><span>Face search</span></div>
+          <div><span>Many senders, fast out</span><em>→</em><span>Velocity rule</span></div>
+          <div><span>New device + PIN change</span><em>→</em><span>Secure mode</span></div>
+        </div>
+        <div class="links"><a class="btn sm" href="https://github.com/olasubomiafonja/fraud-typology-playbook" target="_blank" rel="noopener">Read the playbook ↗</a></div>
+      </article>
+
+      <article class="proj" style="--h:var(--c5)">
+        <span class="yr">SQL · synthetic data</span>
+        <h3>Fraud detection SQL lab</h3>
+        <p>Eight queries that find loan stacking, device farms, mules and bust-outs in a made-up lending dataset.</p>
+        <div class="term static" aria-label="Sample query output">
+          <div class="body">
+            <div class="line"><span class="dim">sqlite&gt;</span> .read 04_mule_rapid_in_out.sql</div>
+            <div class="line"><span class="dim">customer  senders  pct_moved_out</span></div>
+            <div class="line">C1695     18       <span class="sev h">100%</span></div>
+            <div class="line">C1691     16       <span class="sev h">100%</span></div>
+            <div class="line">C1694     14       <span class="sev h">100%</span></div>
+            <div class="line"><span class="dim">-- … 8 rows: all 8 planted mules found</span></div>
+          </div>
+        </div>
+        <div class="links"><a class="btn sm" href="https://github.com/olasubomiafonja/fraud-detection-sql-lab" target="_blank" rel="noopener">Open the lab ↗</a></div>
+      </article>
+
+      <article class="proj" style="--h:var(--c3)">
+        <span class="yr">Templates</span>
+        <h3>Fraud desk templates</h3>
+        <p>An investigation SOP, case write-up, monthly fraud report and an STR narrative guide built on five questions:</p>
+        <div class="q5"><span>Who?</span><span>What?</span><span>When?</span><span>How?</span><span>Why suspicious?</span></div>
+        <div class="links"><a class="btn sm" href="https://github.com/olasubomiafonja/fraud-desk-templates" target="_blank" rel="noopener">See the templates ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="approach">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">How I think</span><h2>Every fraud rule is a trade-off</h2><p>Set a rule too strict and genuine customers get blocked. Set it too loose and fraud gets through. Try it yourself with eight mock face-match pairs.</p></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>04</b> · Approach</span><h2>Every fraud rule is a trade-off</h2><p>Set a rule too strict and genuine customers get blocked. Set it too loose and fraud gets through. Try it yourself with eight mock face-match pairs.</p></div>
     <div class="sim">
       <div class="sim-box">
         <div class="sim-row"><span class="mono">Face match threshold</span><b id="thv">0.85</b></div>
@@ -1008,7 +1323,7 @@ SAME_PERSON = <span class="s">0.85</span>
 
 <section class="band" id="leadership">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">Leadership &amp; governance</span><h2>Building the teams that run the controls</h2><p>Controls only work if the people running them are trained, focused and held to a standard. This is how I lead.</p></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>05</b> · Leadership &amp; governance</span><h2>Building the teams that run the controls</h2><p>Controls only work if the people running them are trained, focused and held to a standard. This is how I lead.</p></div>
     <div class="lead-grid">
       <article class="lead" style="--h:var(--c3)">
         <span class="mono">Newedge Finance · 2020 – 2022</span>
@@ -1020,7 +1335,7 @@ SAME_PERSON = <span class="s">0.85</span>
         <span class="mono">Branch International · 2022 – now</span>
         <h3>Building capability beyond my team</h3>
         <div class="big-n"><div><b>1</b><span>direct report</span></div><div><b>Payments</b><span>team trained</span></div><div><b>Monthly</b><span>leadership reporting</span></div></div>
-        <ul><li>Manage and develop a direct report.</li><li>Train the payments team who work the transaction monitoring queue, so fraud is caught at first review.</li><li>Train customer success on emerging fraud trends.</li><li>Present fraud performance and risk to senior leadership and governance committees every month.</li></ul>
+        <ul><li>Manage and develop a direct report.</li><li>Train the payments team who work the transaction monitoring queue, so fraud is caught at first review.</li><li>Train customer success on emerging fraud trends.</li><li>Lead Fraud Awareness Week every year since 2022, with external speakers, staff games and fraud bulletins.</li><li>Present fraud performance and risk to senior leadership and governance committees every month.</li></ul>
       </article>
       <article class="lead" style="--h:var(--c4)">
         <span class="mono">Governance</span>
@@ -1038,7 +1353,7 @@ SAME_PERSON = <span class="s">0.85</span>
 
 <section class="band aml" id="financial-crime">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">Financial crime &amp; regulatory work</span><h2>AML, reporting and industry escalation</h2><p>Alongside fraud prevention, I own the financial crime reporting and the regulator relationship on the fraud desk.</p></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>06</b> · Financial crime &amp; regulatory work</span><h2>AML, reporting and industry escalation</h2><p>Alongside fraud prevention, I own the financial crime reporting and the regulator relationship on the fraud desk.</p></div>
     <div class="aml-grid">
       <div style="--h:var(--c1)"><b>100+</b><strong>STRs / SARs filed</strong><p>Suspicious transaction and activity reports, built from my own AML investigations.</p></div>
       <div style="--h:var(--c2)"><b>5+ / week</b><strong>CTRs filed</strong><p>Currency transaction reports filed every week since joining Branch.</p></div>
@@ -1050,7 +1365,7 @@ SAME_PERSON = <span class="s">0.85</span>
 
 <section class="band exp" id="experience">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">Experience</span><h2>From investigator to fraud lead</h2></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>07</b> · Experience</span><h2>From investigator to fraud lead</h2></div>
     <div class="rail" aria-hidden="true">
       <div style="flex:10;background:var(--c4)">Transnet</div>
       <div style="flex:25;background:var(--c3)">Newedge Finance</div>
@@ -1105,17 +1420,57 @@ SAME_PERSON = <span class="s">0.85</span>
   </div>
 </section>
 
+
+<section class="band" id="community">
+  <div class="inner">
+    <div class="sec-head"><span class="num-eyebrow"><b>08</b> · Training &amp; community</span><h2>Making fraud harder, beyond my own desk</h2><p>Fraud moves between platforms, so the people fighting it have to share what they learn. This is how I contribute.</p></div>
+    <div class="comm">
+      <ol class="comm-list">
+        <li>
+          <span class="ic" style="background:var(--fg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="color:var(--bg)"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
+          <div><span class="meta">Speaker · X Space · 13 November 2026</span><h3>“Too many fintechs: why tap-to-pay?”</h3><p>Invited by CashAfrica, a Nigerian contactless payments company, as the fraud voice on a live X Space panel alongside their product team. I spoke on what tap-to-pay needs to stay safe for customers as Nigeria moves beyond cash and transfers.</p></div>
+        </li>
+        <li>
+          <span class="ic" style="background:var(--c2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h8"/></svg></span>
+          <div><span class="meta">Published · December 2025</span><h3>Featured expert, Fraud Insights Africa 2025</h3><p>One of the fraud and compliance specialists interviewed for Dojah's industry report on the fraud trends shaping Africa's digital economy. My contribution covered how reused identities, duplicate BVNs and weak controls after onboarding let fraud scale quietly.</p><a href="https://dojah.io/fraud-insights-2025" target="_blank" rel="noopener">See the report ↗</a></div>
+        </li>
+        <li>
+          <span class="ic" style="background:var(--c1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></span>
+          <div><span class="meta">Every year since 2022 · Branch</span><h3>Leading Fraud Awareness Week at Branch</h3><p>I've run International Fraud Awareness Week at Branch since 2022: bringing in external speakers, including a forensic specialist on occupational fraud and speak-up culture, organising fraud games for staff, and introducing fraud bulletin topics so awareness carries on after the week ends.</p></div>
+        </li>
+        <li>
+          <span class="ic" style="background:var(--c3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <div><span class="meta">Weekly · Newedge and Branch</span><h3>Fraud-trend training for frontline teams</h3><p>Weekly sessions on new fraud patterns, first for 60+ investigators at Newedge, now for the payments team on the transaction monitoring queue and for customer success. A team that knows this week's trends catches next week's cases.</p></div>
+        </li>
+        <li>
+          <span class="ic" style="background:var(--c5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span>
+          <div><span class="meta">Open source · 2026</span><h3>Free resources on GitHub</h3><p>A fraud typology playbook, a SQL detection lab, fraud desk templates and four browser tools, free for anyone building a fraud function.</p><a href="https://github.com/olasubomiafonja" target="_blank" rel="noopener">github.com/olasubomiafonja ↗</a></div>
+        </li>
+        <li>
+          <span class="ic" style="background:var(--c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5"/></svg></span>
+          <div><span class="meta">Mentoring</span><h3>Developing the next fraud analysts</h3><p>Mentoring junior analysts and a direct report, and building the QA standards and SOPs that help new investigators work cases consistently.</p></div>
+        </li>
+      </ol>
+      <aside class="quote">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote><p>Fraud doesn't start with a transaction. It starts with a decision.</p><p>Awareness is not a campaign. It's a discipline.</p></blockquote>
+        <cite>From my Fraud Awareness Week post on LinkedIn</cite>
+        <a class="btn sm" style="align-self:flex-start;border-color:currentColor;color:inherit" href="https://linkedin.com/in/olasubomi-afonja" target="_blank" rel="noopener">Follow on LinkedIn ↗</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="expertise">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">Expertise</span><h2>What I bring to a team</h2></div>
-    <div class="skills">
-      <div class="skill" style="--hs:var(--c1s)"><b>Fraud strategy &amp; controls</b><p>Frameworks, rules and typologies built from real case evidence.</p></div>
-      <div class="skill" style="--hs:var(--c2s)"><b>Investigations</b><p>Complex, high-risk cases taken from first alert to final action.</p></div>
-      <div class="skill" style="--hs:var(--c3s)"><b>AML / CFT &amp; reporting</b><p>CTR, STR and SAR filing, renditions and audit-ready records.</p></div>
-      <div class="skill" style="--hs:var(--c4s)"><b>KYC &amp; identity fraud</b><p>Biometrics, document fraud and synthetic identities.</p></div>
-      <div class="skill" style="--hs:var(--c5s)"><b>Fraud analytics</b><p>SQL, dashboards and monthly risk reporting to leadership.</p></div>
-      <div class="skill" style="--hs:var(--paper)"><b>Policy &amp; leadership</b><p>Fraud policy, SOPs, regulator engagement and team building.</p></div>
+    <div class="sec-head"><span class="num-eyebrow"><b>09</b> · Toolkit</span><h2>How I work a fraud problem, end to end</h2><p>My skills, grouped the way a fraud case actually moves.</p></div>
+    <div class="flow4">
+      <div class="stage" style="--h:var(--c2);--hs:var(--c2s)"><div class="st"><b>Detect</b><span>01</span></div><ul><li>Transaction monitoring</li><li>Rule design &amp; tuning</li><li>Biometric KYC &amp; face search</li><li>Device &amp; link analysis</li><li>Watchlist, PEP &amp; sanctions screening</li><li>NIBSS HAWK</li></ul></div>
+      <div class="stage" style="--h:var(--c1);--hs:var(--c1s)"><div class="st"><b>Investigate</b><span>02</span></div><ul><li>Case management</li><li>Account takeover &amp; mule cases</li><li>Synthetic identity &amp; document fraud</li><li>Evidence gathering</li><li>Interbank escalation &amp; recall</li></ul></div>
+      <div class="stage" style="--h:var(--c5);--hs:var(--c5s)"><div class="st"><b>Report</b><span>03</span></div><ul><li>CTR, STR &amp; SAR filing</li><li>Regulatory renditions</li><li>Regulator &amp; law enforcement requests</li><li>Monthly leadership fraud reports</li><li>SQL &amp; fraud analytics</li></ul></div>
+      <div class="stage" style="--h:var(--c3);--hs:var(--c3s)"><div class="st"><b>Lead</b><span>04</span></div><ul><li>Fraud policy, SOP &amp; APP policy</li><li>Teams of 60+ investigators</li><li>Training &amp; mentoring</li><li>QA frameworks</li><li>Working with product &amp; engineering</li></ul></div>
     </div>
+    <div class="regs-row"><span class="num-eyebrow" style="margin-right:6px">Regulators &amp; agencies</span><span class="chip">CBN</span><span class="chip">NIBSS</span><span class="chip">EFCC</span><span class="chip">NPF</span><span class="chip">ICPC</span><span class="chip">NDLEA</span></div>
     <div class="creds">
       <div class="cred"><span class="badge" style="background:var(--c2)">CFE</span><div><b>Certified Fraud Examiner</b><span>Association of Certified Fraud Examiners</span></div></div>
       <div class="cred"><span class="badge" style="background:var(--c5)">B.Ed</span><div><b>Educational Management</b><span>University of Ilorin, 2012 – 2016</span></div></div>
@@ -1125,6 +1480,23 @@ SAME_PERSON = <span class="s">0.85</span>
 
 <section class="band contact" id="contact" style="padding-top:0">
   <div class="inner">
+    <div class="screen-role" id="screen">
+      <div class="sr-in">
+        <span class="num-eyebrow"><b>Hiring?</b> · Screen this role</span>
+        <h3>Paste a job description. See where I fit.</h3>
+        <p>The page checks the role against the skills and evidence on this site, and is honest about anything it doesn't cover. It runs in your browser, so nothing you paste is sent or stored.</p>
+        <label for="jd" class="num-eyebrow">Job description</label>
+        <textarea id="jd" maxlength="6000" placeholder="Paste the job description here…"></textarea>
+        <div class="sr-foot">
+          <div class="btns"><button class="btn solid sm" type="button" id="jd-run">Screen role</button><button class="btn sm" type="button" id="jd-sample">Try a sample</button></div>
+          <small><span id="jd-count">0</span> / 6000 · press <kbd>/</kbd> to start</small>
+        </div>
+      </div>
+      <div class="sr-out" aria-live="polite">
+        <h3>Fit report</h3>
+        <div id="sr-result"><p class="sr-empty">Your result will appear here: how well the role matches, what I've done that it asks for (with links to the evidence on this page), and anything it asks for that this site doesn't show.</p></div>
+      </div>
+    </div>
     <div class="box">
       <span class="blob" style="width:220px;height:220px;background:var(--c1);right:-60px;top:-70px" aria-hidden="true"></span>
       <span class="blob" style="width:140px;height:140px;background:var(--c3);right:120px;top:-50px" aria-hidden="true"></span>
@@ -1141,7 +1513,7 @@ SAME_PERSON = <span class="s">0.85</span>
     </div>
   </div>
 </section>
-<footer class="band"><div class="inner"><span>© 2026 Olasubomi Afonja, CFE</span><span>Mock visuals · illustrative code · rounded figures</span></div></footer>
+<footer class="band"><div class="inner"><span>© 2026 Olasubomi Afonja, CFE</span><span>Press <kbd>/</kbd> to screen a role · mock visuals · rounded figures</span></div></footer>
 
 <script>
 (function(){
@@ -1247,6 +1619,173 @@ SAME_PERSON = <span class="s">0.85</span>
     document.getElementById('verdict').textContent=v;
   }
   th.addEventListener('input',sim); sim();
+})();
+</script>
+<script>
+// ===== v6 additions =====
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};
+
+  // ---- redaction reveal ----
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('js-rd');
+    var rds=[].slice.call(document.querySelectorAll('.rd'));
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('shown')},250);io.unobserve(e.target)}})},{threshold:.6});
+    rds.forEach(function(r){io.observe(r)});
+    setTimeout(function(){rds.forEach(function(r){r.classList.add('shown')})},6000);
+  }
+
+  // ---- team dots ----
+  var td=document.getElementById('team-dots');
+  if(td){var h='';for(var i=0;i<120;i++){h+='<i'+(i<60?'':' class="o"')+'></i>'}td.innerHTML=h;}
+
+  // ---- network story ----
+  var cv=document.getElementById('net');
+  if(cv){
+    var ctx=cv.getContext('2d'), W=0, H=0, dpr=1, cols={};
+    var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+    var nodes=[], edges=[], parts=[], RING=[], MULE=-1, COLL=-1;
+    function readCols(){cols={fg:css('--fg'),muted:css('--muted'),line:css('--line'),c1:css('--c1'),c2:css('--c2'),c3:css('--c3'),c5:css('--c5'),bg:css('--paper'),surface:css('--surface')}}
+    function build(){
+      nodes=[];edges=[];parts=[];seed=7;
+      var n=34;
+      for(var i=0;i<n;i++){nodes.push({x:.04+rnd()*.62,y:.18+rnd()*.74,r:3+rnd()*2.5,ring:false})}
+      // ring: senders feeding a mule, mule to collector (right side)
+      MULE=nodes.length; nodes.push({x:.78,y:.56,r:7,ring:true,role:'mule'});
+      COLL=nodes.length; nodes.push({x:.93,y:.42,r:7,ring:true,role:'coll'});
+      RING=[];
+      for(var k=0;k<7;k++){RING.push(nodes.length);nodes.push({x:.66+rnd()*.08,y:.2+k*.1+rnd()*.03,r:4,ring:true,role:'sender'})}
+      for(var e=0;e<46;e++){var a=Math.floor(rnd()*n),b=Math.floor(rnd()*n);if(a!==b)edges.push([a,b,0])}
+      RING.forEach(function(s){edges.push([s,MULE,1])});
+      edges.push([MULE,COLL,2]);
+    }
+    function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    var CYCLE=14000, t0=performance.now(), lastStage=-1, visible=true, raf=0;
+    var msgEl=document.getElementById('story-msg'), stEls=[].slice.call(document.querySelectorAll('#stages > div'));
+    var MSG=['Normal flow: customers paying customers','Anomaly: 7 senders → 1 new account → out in minutes','Rule fired: rapid in-and-out · ring linked · risk 0.93','Stopped: PND placed · banks alerted · funds held'];
+    function stageAt(ms){var t=ms%CYCLE;return t<4000?0:t<7500?1:t<10500?2:3}
+    function P(i){return [nodes[i].x*W,nodes[i].y*H]}
+    function spawn(stage){
+      if(stage===0 && rnd()<.35){var e=edges[Math.floor(rnd()*edges.length)];if(e[2]===0)parts.push({e:e,p:0,v:.006+rnd()*.006})}
+      if(stage===1){if(rnd()<.5){var s=RING[Math.floor(rnd()*RING.length)];parts.push({e:[s,MULE,1],p:0,v:.018})} if(rnd()<.22)parts.push({e:[MULE,COLL,2],p:0,v:.02})}
+      if(stage===2){if(rnd()<.25){var s2=RING[Math.floor(rnd()*RING.length)];parts.push({e:[s2,MULE,1],p:0,v:.016})} if(rnd()<.08)parts.push({e:[MULE,COLL,2],p:0,v:.02})}
+      if(stage===3 && rnd()<.18){var e3=edges[Math.floor(rnd()*edges.length)];if(e3[2]===0)parts.push({e:e3,p:0,v:.006+rnd()*.006})}
+    }
+    function draw(ms,stage){
+      var tt=(ms%CYCLE)/1000;
+      ctx.clearRect(0,0,W,H);
+      edges.forEach(function(e){var a=P(e[0]),b=P(e[1]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+        var ringEdge=e[2]>0;
+        if(ringEdge&&stage>=2){ctx.strokeStyle=cols.c1;ctx.lineWidth=stage===3&&e[2]===2?2:1.4;ctx.globalAlpha=stage===3?.55:.8;if(stage===3)ctx.setLineDash([4,5]);}
+        else if(ringEdge&&stage===1){ctx.strokeStyle=cols.c3;ctx.lineWidth=1.3;ctx.globalAlpha=.8}
+        else{ctx.strokeStyle=cols.line;ctx.lineWidth=1;ctx.globalAlpha=ringEdge?.6:1}
+        ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1});
+      // cut mark on mule->collector
+      if(stage===3){var a=P(MULE),b=P(COLL),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;ctx.strokeStyle=cols.c1;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(mx-6,my-6);ctx.lineTo(mx+6,my+6);ctx.moveTo(mx+6,my-6);ctx.lineTo(mx-6,my+6);ctx.stroke()}
+      // particles
+      parts.forEach(function(p){var a=P(p.e[0]),b=P(p.e[1]);var x=a[0]+(b[0]-a[0])*p.p,y=a[1]+(b[1]-a[1])*p.p;
+        ctx.fillStyle=p.e[2]>0?(stage>=2?cols.c1:cols.c3):cols.c2;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,y,p.e[2]>0?2.6:2,0,6.283);ctx.fill();ctx.globalAlpha=1});
+      // nodes
+      nodes.forEach(function(nd,i){var x=nd.x*W,y=nd.y*H,c=cols.muted;
+        if(nd.ring){c=stage===0?cols.muted:stage===1?cols.c3:cols.c1}
+        if(nd.ring&&stage===2){var pr=(tt*2)%1;ctx.strokeStyle=cols.c1;ctx.globalAlpha=1-pr;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,nd.r+4+pr*14,0,6.283);ctx.stroke();ctx.globalAlpha=1}
+        ctx.fillStyle=c;ctx.globalAlpha=nd.ring?1:.55;ctx.beginPath();ctx.arc(x,y,nd.r,0,6.283);ctx.fill();ctx.globalAlpha=1;
+        if(nd.ring&&stage===3&&(nd.role==='mule'||nd.role==='coll')){ctx.fillStyle=cols.c1;ctx.font='600 10px "JetBrains Mono", monospace';var lb=nd.role==='mule'?'PND':'FLAGGED';var w=ctx.measureText(lb).width+10;var bx=Math.min(x-w/2,W-w-6);ctx.fillRect(bx,y+nd.r+5,w,15);ctx.fillStyle='#fff';ctx.fillText(lb,bx+5,y+nd.r+15.5)}
+      });
+      // dashed box around ring when flagged
+      if(stage>=2){var xs=[],ys=[];RING.concat([MULE,COLL]).forEach(function(i){xs.push(nodes[i].x*W);ys.push(nodes[i].y*H)});
+        var x0=Math.min.apply(0,xs)-16,x1=Math.max.apply(0,xs)+16,y0=Math.min.apply(0,ys)-16,y1=Math.max.apply(0,ys)+26;
+        x1=Math.min(x1,W-4);ctx.strokeStyle=stage===3?cols.c5:cols.c1;ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.setLineDash([]);
+        ctx.fillStyle=stage===3?cols.c5:cols.c1;ctx.font='600 11px "JetBrains Mono", monospace';var lab=stage===3?'RING CONTAINED':'MULE RING · RISK 0.93';var lw=ctx.measureText(lab).width;ctx.fillText(lab,Math.max(x0,Math.min(x1-lw,W-lw-6)),Math.max(14,y0-7))}
+    }
+    function setStage(s){if(s===lastStage)return;lastStage=s;if(msgEl)msgEl.textContent=MSG[s];stEls.forEach(function(el,i){el.classList.toggle('on',i===s)})}
+    function frame(now){
+      var ms=now-t0, s=stageAt(ms);
+      if(s===0&&lastStage===3){parts=[]}
+      setStage(s); spawn(s);
+      parts.forEach(function(p){p.p+=p.v*(s===3&&p.e[2]>0?0:1)});
+      parts=parts.filter(function(p){return p.p<1&&!(s===3&&p.e[2]===2)});
+      if(parts.length>260)parts.splice(0,parts.length-260);
+      draw(ms,s);
+      if(visible)raf=requestAnimationFrame(frame);
+    }
+    readCols(); size(); build();
+    if(reduce){setStage(3);draw(11000,3)}
+    else{
+      raf=requestAnimationFrame(frame);
+      if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!visible){visible=true;raf=requestAnimationFrame(frame)}else if(!v){visible=false;cancelAnimationFrame(raf)}}).observe(cv)}
+    }
+    window.addEventListener('resize',function(){size();if(reduce)draw(11000,3)});
+    new MutationObserver(function(){readCols();if(reduce)draw(11000,3)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){readCols();if(reduce)draw(11000,3)});
+  }
+
+  // ---- alert feed ----
+  var feed=document.getElementById('feed');
+  if(feed){
+    var A=[['h','Rapid in-and-out · 14 senders · ₦845,000'],['m','Device shared by 5 accounts'],['h','Face match 0.96 · different ID'],['l','New beneficiary at 02:14 · ₦95,000'],['m','Payout account shared by 4 borrowers'],['h','Watchlist hit · PND placed'],['l','Amount just under CTR limit'],['m','Login from new device + PIN change'],['h','Selfie history: 2 different people'],['l','Velocity: 6 transfers in 10 min'],['m','Max loan after 4 small repaid loans'],['h','Interbank fraud report received']];
+    var LBL={h:'HIGH',m:'MED',l:'LOW'}, k=0, clock=9*60+2;
+    function line(a,isNew){var hh=String(Math.floor(clock/60)).padStart(2,'0'),mm=String(clock%60).padStart(2,'0');clock+=1+Math.floor(Math.random()*3);
+      var d=document.createElement('div');d.className='line'+(isNew?' new':'');d.innerHTML='<span class="dim">'+hh+':'+mm+'</span> <span class="sev '+a[0]+'">'+LBL[a[0]]+'</span>'+a[1];return d}
+    for(var j=0;j<7;j++){feed.appendChild(line(A[k++%A.length],false))}
+    if(!reduce){var fv=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){fv=es[0].isIntersecting}).observe(feed);
+      setInterval(function(){if(!fv||document.hidden)return;feed.appendChild(line(A[k++%A.length],true));while(feed.children.length>7)feed.removeChild(feed.firstChild)},1600)}
+  }
+
+  // ---- screen this role ----
+  var jd=document.getElementById('jd');
+  if(jd){
+    var SK=[
+      ['Fraud strategy & prevention',/fraud (risk|strateg|prevent|manag|control|operations)|anti-?fraud|counter-?fraud/i,'#impact'],
+      ['Transaction monitoring',/transaction monitoring|monitoring (rules|alerts|queue)|real-?time monitoring/i,'#work'],
+      ['Rule design & tuning',/\brules?\b|thresholds?|tuning|false positives?|detection (logic|models?)/i,'#approach'],
+      ['Investigations & case management',/investigat|case management|case work|caseload/i,'#financial-crime'],
+      ['AML / CFT & financial crime',/\baml\b|anti-money|money laundering|\bcft\b|financial crime/i,'#financial-crime'],
+      ['STR / SAR / CTR reporting',/\bstrs?\b|\bsars?\b|\bctrs?\b|suspicious (transaction|activity)|regulatory report|\bnfiu\b/i,'#financial-crime'],
+      ['KYC, identity & biometrics',/\bkyc\b|know your customer|identity|biometric|onboarding|liveness|facial/i,'#impact'],
+      ['Watchlists, PEP & sanctions',/watchlist|sanction|\bpeps?\b|screening/i,'#impact'],
+      ['Account takeover',/account takeover|\bato\b/i,'#work'],
+      ['Mule accounts',/\bmules?\b|money mule/i,'#projects'],
+      ['Digital lending & credit fraud',/lending|\bloans?\b|credit|\bbnpl\b/i,'#impact'],
+      ['Fintech, payments & wallets',/fintech|payments?|wallets?|mobile money|neobank|digital bank/i,'#experience'],
+      ['SQL & fraud analytics',/\bsql\b|analytics|data analysis|analys(e|is) data|dashboards?|\bkpis?\b|metrics/i,'#projects'],
+      ['Reporting to leadership',/management information|\bmi\b|board|senior management|executive|leadership report|stakeholder report/i,'#leadership'],
+      ['Policy, SOPs & governance',/polic(y|ies)|procedures?|\bsops?\b|governance|framework/i,'#leadership'],
+      ['Team leadership',/lead(ing)? (a|the)? ?team|team lead|manage (a |the )?team|people management|line manag|direct reports?/i,'#leadership'],
+      ['Training & mentoring',/training|awareness|mentor|coach/i,'#community'],
+      ['Regulators & law enforcement',/regulator|\bcbn\b|central bank|\bnibss\b|\befcc\b|law enforcement|police/i,'#financial-crime'],
+      ['Product & engineering partnership',/product (team|manag|owner)|engineering|cross-?functional|tech teams?/i,'#work'],
+      ['Interbank escalation & recovery',/recall|recover|interbank/i,'#financial-crime'],
+      ['CFE certification',/\bcfe\b|certified fraud examiner|\bacfe\b/i,'#expertise']
+    ];
+    var GAPS=[['Chargebacks & disputes',/chargeback|dispute/i],['Card fraud & card schemes',/card (fraud|scheme|issuing|acquiring)|\bvisa\b|mastercard/i],['Crypto & blockchain',/crypto|blockchain|virtual asset/i],['Python',/python/i],['Machine learning models',/machine learning|\bml\b|data science/i],['Vendor platforms (e.g. Actimize, SAS)',/actimize|\bsas\b|featurespace|feedzai|sardine|unit21/i],['BI tools (Tableau, Power BI)',/tableau|power ?bi|looker/i],['CAMS certification',/\bcams\b/i],['Data protection (GDPR / NDPR)',/gdpr|ndpr|data protection/i],['Insurance fraud',/insurance/i],['E-commerce fraud',/e-?commerce|merchant/i],['Gaming & iGaming',/gaming|betting|gambling/i],["Master's degree",/master'?s|\bmba\b|msc/i]];
+    var out=document.getElementById('sr-result'), cnt=document.getElementById('jd-count');
+    var esc=function(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+    function run(){
+      var t=jd.value;
+      if(t.trim().length<80){out.innerHTML='<p class="sr-empty">Paste a fuller job description (at least a few sentences) so there\'s enough to match.</p>';return}
+      var hit=SK.filter(function(s){return s[1].test(t)}), gap=GAPS.filter(function(g){return g[1].test(t)});
+      var total=hit.length+gap.length;
+      if(!total){out.innerHTML='<p class="sr-empty">I couldn\'t find fraud, risk or compliance requirements in this text. Is it the right job description?</p>';return}
+      var pct=Math.round(100*hit.length/total), fc=pct>=75?'var(--ok)':pct>=50?'var(--c3)':'var(--c1)';
+      var head=pct>=75?'Strong fit':pct>=50?'Good fit, with a few gaps':'Partial fit';
+      var h='<div class="fit"><div class="ring" style="--p:'+pct+';--fc:'+fc+'"><b>'+pct+'%</b></div><div><p><b>'+head+'.</b> '+hit.length+' of the '+total+' requirements I recognised are backed by evidence on this page.</p></div></div>';
+      if(hit.length){h+='<span class="num-eyebrow">What I\'ve done that this role asks for</span><div class="match-list">'+hit.map(function(s){return '<a href="'+s[2]+'"><i>✓</i><span>'+esc(s[0])+'</span><span>See evidence →</span></a>'}).join('')+'</div>'}
+      if(gap.length){h+='<span class="num-eyebrow">Not shown on this site: worth asking me about</span><div class="gaps">'+gap.map(function(g){return '<span>'+esc(g[0])+'</span>'}).join('')+'</div>'}
+      h+='<a class="btn solid sm" style="align-self:flex-start" href="mailto:olasubomiafonja@gmail.com?subject='+encodeURIComponent('Role that fits your experience')+'">Email me about this role</a>';
+      out.innerHTML=h; out.style.display='flex'; out.style.flexDirection='column'; out.style.gap='12px';
+    }
+    var SAMPLE='Fraud Risk Manager (digital lending)\n\nWe are looking for a Fraud Risk Manager to lead our fraud prevention strategy across lending and payments. You will manage a team of fraud analysts, own transaction monitoring rules and reduce false positives, lead complex investigations including account takeover and mule accounts, and file STRs with the NFIU. You will work closely with product and engineering to design KYC and identity controls, report fraud KPIs to senior management, maintain fraud policies and procedures, and liaise with the CBN, NIBSS and law enforcement. Experience with SQL and dashboards is required. Experience with chargebacks and Tableau is a plus. CFE or CAMS preferred.';
+    jd.addEventListener('input',function(){cnt.textContent=jd.value.length});
+    document.getElementById('jd-run').addEventListener('click',run);
+    document.getElementById('jd-sample').addEventListener('click',function(){jd.value=SAMPLE;cnt.textContent=SAMPLE.length;run()});
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
+      var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable))return;
+      e.preventDefault(); document.getElementById('screen').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); setTimeout(function(){jd.focus({preventScroll:true})},reduce?0:450);
+    });
+  }
 })();
 </script>
 
